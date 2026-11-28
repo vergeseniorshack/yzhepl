@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pairs-mean-reversion--screen-30
+context:
+  add_dirs: [data]

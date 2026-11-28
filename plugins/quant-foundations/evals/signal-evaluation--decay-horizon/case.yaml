@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: signal-evaluation--decay-horizon
+context:
+  add_dirs: [data]

@@ -1,0 +1,256 @@
+{
+  "generated_by": "tools/build_index.py",
+  "repository": "https://github.com/aperiodic-io/quant-skills",
+  "marketplace": "quant-skills",
+  "add_marketplace": "/plugin marketplace add aperiodic-io/quant-skills",
+  "use_cases": [
+    {
+      "id": "improve-your-backtest",
+      "title": "Improve your backtest",
+      "summary": "Trust a backtest only after its fills, costs, funding, look-ahead and selection are checked.",
+      "website": "https://aperiodic.io/use-cases/improve-your-backtest",
+      "skills": [
+        "funding-carry",
+        "backtest-audit",
+        "lookahead-audit",
+        "overfitting-control",
+        "performance-metrics"
+      ]
+    },
+    {
+      "id": "find-new-alpha",
+      "title": "Find and test signals",
+      "summary": "Test whether a signal predicts, for how long, and whether the best of many tries is real.",
+      "website": "https://aperiodic.io/use-cases/find-new-alpha",
+      "skills": [
+        "lookahead-audit",
+        "overfitting-control",
+        "signal-evaluation",
+        "pairs-mean-reversion"
+      ]
+    },
+    {
+      "id": "execute-smarter",
+      "title": "Execute smarter",
+      "summary": "Measure what execution cost, against the right benchmark, with the signs right.",
+      "website": "https://aperiodic.io/use-cases/execute-smarter",
+      "skills": [
+        "execution-tca"
+      ]
+    },
+    {
+      "id": "perp-funding",
+      "title": "Get perp funding right",
+      "summary": "Settled funding, intervals that change, the sign for each side, and carry net of costs.",
+      "website": null,
+      "skills": [
+        "funding-carry"
+      ]
+    },
+    {
+      "id": "size-and-allocate",
+      "title": "Size and allocate",
+      "summary": "Volatility targets and risk budgets estimated without look-ahead.",
+      "website": null,
+      "skills": [
+        "portfolio-allocation"
+      ]
+    },
+    {
+      "id": "load-and-clean-data",
+      "title": "Load and clean the data",
+      "summary": "Get data in, check it, and know what each column means before any analysis.",
+      "website": null,
+      "skills": [
+        "aperiodic-data",
+        "market-data-hygiene"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "aperiodic-data",
+      "plugin": "aperiodic-data",
+      "description": "Fetches Aperiodic's point-in-time perp data (bars, order flow, book, funding, basis, open interest; Binance, OKX, Hyperliquid) through its MCP server, Python SDK or CLI, maps it to this repository's columns and records where it came from. Published by Aperiodic; optional. Use when the user names Aperiodic, has Aperiodic Parquet files to load or interpret, or wants the free no-key BTC or NVDA perp sample to try an analysis on.",
+      "use_cases": [
+        "load-and-clean-data"
+      ],
+      "aperiodic_datasets": [
+        "all"
+      ],
+      "example_prompt": "Load Aperiodic's free BTC sample and tell me what each column means.",
+      "path": "plugins/aperiodic-data/skills/aperiodic-data/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/aperiodic-data/skills/aperiodic-data/SKILL.md",
+      "install": "/plugin install aperiodic-data@quant-skills"
+    },
+    {
+      "name": "funding-carry",
+      "plugin": "quant-crypto-perps",
+      "description": "Computes perpetual-futures funding and carry correctly on Binance, OKX, Hyperliquid or any venue: the sign for each side, settlement intervals that change (8h, 4h, 1h), settled versus predicted rates, annualisation per actual interval, payment notional (mark or oracle), zero versus missing, and cash-and-carry P&L. Use when anyone asks about funding rates, funding P&L, perp carry, basis or cash-and-carry trades, or compares funding across venues.",
+      "use_cases": [
+        "perp-funding",
+        "improve-your-backtest"
+      ],
+      "aperiodic_datasets": [
+        "funding",
+        "derivative_price",
+        "basis"
+      ],
+      "example_prompt": "What did my BTC perp short earn in funding last month, annualized?",
+      "path": "plugins/quant-crypto-perps/skills/funding-carry/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/quant-crypto-perps/skills/funding-carry/SKILL.md",
+      "install": "/plugin install quant-crypto-perps@quant-skills"
+    },
+    {
+      "name": "execution-tca",
+      "plugin": "quant-execution",
+      "description": "Measures what an execution cost: implementation shortfall per parent order with one sign convention for buys and sells, split into delay, execution (spread plus drift), opportunity cost and fees, against an arrival mid taken by as-of join, aggregated by notional, with VWAP and TWAP caveats and a square-root-law pre-trade estimate. Use when someone shares fills or asks about slippage, TCA, execution cost, arrival price, VWAP performance or market impact.",
+      "use_cases": [
+        "execute-smarter"
+      ],
+      "aperiodic_datasets": [
+        "l1_price",
+        "vtwap",
+        "slippage",
+        "l1_liquidity",
+        "impact"
+      ],
+      "example_prompt": "What did these fills cost against the arrival price, in basis points?",
+      "path": "plugins/quant-execution/skills/execution-tca/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/quant-execution/skills/execution-tca/SKILL.md",
+      "install": "/plugin install quant-execution@quant-skills"
+    },
+    {
+      "name": "backtest-audit",
+      "plugin": "quant-foundations",
+      "description": "Audits a backtest before anyone believes it: a 12-point checklist (fill timing, look-ahead, survivorship, fees and spread, perp funding with its sign, liquidation on the bar's high/low, capacity, PnL accounting, metrics, selection, out of sample, data), an independent PnL recomputation, the break-even cost per trade and a verdict. Use when someone shares or asks for a backtest, a strategy PnL, an equity curve or a Sharpe, or asks whether a trading idea works.",
+      "use_cases": [
+        "improve-your-backtest"
+      ],
+      "aperiodic_datasets": [
+        "ohlcv",
+        "funding",
+        "derivative_price",
+        "l1_liquidity",
+        "slippage"
+      ],
+      "example_prompt": "Audit this backtest before I trust it: fill timing, fees, funding and liquidations.",
+      "path": "plugins/quant-foundations/skills/backtest-audit/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/quant-foundations/skills/backtest-audit/SKILL.md",
+      "install": "/plugin install quant-foundations@quant-skills"
+    },
+    {
+      "name": "lookahead-audit",
+      "plugin": "quant-foundations",
+      "description": "Finds look-ahead bias in features, labels and backtests. Runs a truncation test (a feature recomputed on data cut at t must equal its full-sample value at t) and a static scan for full-sample normalisation, centred windows, shift(-k), backward fills, right-labelled resampling, forward as-of joins, same-bar fills and joins on bar open. Use when building, normalising or reviewing features, signals or a backtest, or whenever a result looks too good.",
+      "use_cases": [
+        "improve-your-backtest",
+        "find-new-alpha"
+      ],
+      "aperiodic_datasets": [
+        "ohlcv",
+        "flow"
+      ],
+      "example_prompt": "Check these features for look-ahead before I backtest them.",
+      "path": "plugins/quant-foundations/skills/lookahead-audit/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/quant-foundations/skills/lookahead-audit/SKILL.md",
+      "install": "/plugin install quant-foundations@quant-skills"
+    },
+    {
+      "name": "market-data-hygiene",
+      "plugin": "quant-foundations",
+      "description": "Validates market data before analysis and makes it point-in-time: schema, UTC timestamps, sort order and duplicates, gaps versus zeros, bar labels and resampling, as-of joins on when values were known, contract units, float32, exchange versus receipt time. Use when loading, cleaning, resampling or joining bars, trades, quotes or funding from any source, before research on a new dataset, or when joining tables of different frequencies.",
+      "use_cases": [
+        "load-and-clean-data"
+      ],
+      "aperiodic_datasets": [
+        "ohlcv",
+        "funding"
+      ],
+      "example_prompt": "Check this Parquet file before I use it: gaps, duplicates, units and timestamps.",
+      "path": "plugins/quant-foundations/skills/market-data-hygiene/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/quant-foundations/skills/market-data-hygiene/SKILL.md",
+      "install": "/plugin install quant-foundations@quant-skills"
+    },
+    {
+      "name": "overfitting-control",
+      "plugin": "quant-foundations",
+      "description": "Says whether the best of many backtests is real and validates time-series models without leakage: Deflated Sharpe Ratio on per-period Sharpe and raw kurtosis, PBO by CSCV, MinTRL, an honest trial count, and purged, embargoed K-fold and combinatorial purged CV for overlapping labels. Use when someone tried several parameter sets, signals or models and asks if the winner is real, or cross-validates a model on financial time series.",
+      "use_cases": [
+        "improve-your-backtest",
+        "find-new-alpha"
+      ],
+      "aperiodic_datasets": [],
+      "example_prompt": "I tried 200 parameter sets. Is the best one's Sharpe real?",
+      "path": "plugins/quant-foundations/skills/overfitting-control/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/quant-foundations/skills/overfitting-control/SKILL.md",
+      "install": "/plugin install quant-foundations@quant-skills"
+    },
+    {
+      "name": "performance-metrics",
+      "plugin": "quant-foundations",
+      "description": "Computes Sharpe, Sortino, volatility, CAGR, drawdowns, PSR and a quantstats tearsheet with the periods per year the market's calendar implies (105,120 five-minute bars for 24/7 crypto, never a silent 252), a Sharpe confidence interval, Lo's autocorrelation adjustment, and no CAGR from under a year. Use when anyone asks for a Sharpe ratio, annualised return or volatility, max drawdown, a tearsheet, or performance stats of any returns, equity curve or backtest.",
+      "use_cases": [
+        "improve-your-backtest"
+      ],
+      "aperiodic_datasets": [
+        "ohlcv"
+      ],
+      "example_prompt": "Give me the Sharpe, the drawdown and a tearsheet for these 5-minute returns.",
+      "path": "plugins/quant-foundations/skills/performance-metrics/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/quant-foundations/skills/performance-metrics/SKILL.md",
+      "install": "/plugin install quant-foundations@quant-skills"
+    },
+    {
+      "name": "signal-evaluation",
+      "plugin": "quant-foundations",
+      "description": "Tests whether a signal or feature predicts returns, and over what horizon: IC and rank IC from the moment the signal is known, overlap-robust (HAC) t-stats, decay and half-life, quantile spreads, turnover and break-even cost, kept apart from the same-bar correlation that only explains. Use when someone asks if a feature, factor, imbalance or indicator predicts returns, how strong a signal is, or which horizon it works at.",
+      "use_cases": [
+        "find-new-alpha"
+      ],
+      "aperiodic_datasets": [
+        "flow",
+        "l1_imbalance",
+        "l2_imbalance",
+        "flow_indices",
+        "positioning",
+        "ohlcv"
+      ],
+      "example_prompt": "Does this order-flow signal predict returns, and for how many bars?",
+      "path": "plugins/quant-foundations/skills/signal-evaluation/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/quant-foundations/skills/signal-evaluation/SKILL.md",
+      "install": "/plugin install quant-foundations@quant-skills"
+    },
+    {
+      "name": "portfolio-allocation",
+      "plugin": "quant-portfolio-risk",
+      "description": "Sizes and allocates without look-ahead: volatility targeting from past-only estimates with a leverage cap, inverse volatility, equal risk contribution, and hierarchical risk parity with the variant named (library defaults are not the published algorithm), Ledoit-Wolf shrinkage, 365-day annualisation for 24/7 assets, and rebalancing costs. Use when asked for HRP, risk parity, ERC, vol targeting, position sizing, leverage to a volatility target, or portfolio weights.",
+      "use_cases": [
+        "size-and-allocate"
+      ],
+      "aperiodic_datasets": [
+        "ohlcv"
+      ],
+      "example_prompt": "Size these three strategies to a 15% volatility target, without look-ahead.",
+      "path": "plugins/quant-portfolio-risk/skills/portfolio-allocation/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/quant-portfolio-risk/skills/portfolio-allocation/SKILL.md",
+      "install": "/plugin install quant-portfolio-risk@quant-skills"
+    },
+    {
+      "name": "pairs-mean-reversion",
+      "plugin": "quant-stat-arb",
+      "description": "Tests pairs and baskets for cointegration with the right critical values (Engle-Granger both ways with MacKinnon p-values, Johansen for baskets), estimates hedge ratios without look-ahead, corrects the small-sample bias in OU/AR(1) half-lives, controls for screening many pairs, and backtests the spread with next-bar fills and costs on both legs. Use when asked whether series are cointegrated, for a hedge ratio, a spread half-life, pair screening, or a pairs or stat-arb backtest.",
+      "use_cases": [
+        "find-new-alpha"
+      ],
+      "aperiodic_datasets": [
+        "ohlcv",
+        "derivative_price"
+      ],
+      "example_prompt": "Are these two perps cointegrated, and what is the spread's half-life?",
+      "path": "plugins/quant-stat-arb/skills/pairs-mean-reversion/SKILL.md",
+      "url": "https://github.com/aperiodic-io/quant-skills/blob/main/plugins/quant-stat-arb/skills/pairs-mean-reversion/SKILL.md",
+      "install": "/plugin install quant-stat-arb@quant-skills"
+    }
+  ]
+}

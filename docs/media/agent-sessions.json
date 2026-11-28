@@ -1,0 +1,68 @@
+[
+  {
+    "question": "What's the annualised Sharpe of the BTC perp's 5-minute returns in May 2025? Use the free sample.",
+    "steps": [
+      {
+        "tool": "Skill",
+        "text": "quant-foundations:performance-metrics"
+      },
+      {
+        "tool": "Skill",
+        "text": "aperiodic-data:aperiodic-data"
+      },
+      {
+        "tool": "Bash",
+        "text": "python3 metrics.py --source aperiodic --sample btc-5m --json perf.json"
+      }
+    ],
+    "answer": "The annualised Sharpe is **3.48**, but its 95% CI is [-3.24, 10.21], so one month can't distinguish it from zero (about 81 days would be needed at this Sharpe).\nIt uses 8,927 simple close-to-close returns, zero risk-free rate and 105,120 periods a year (5m bars, 24/7); a 252 default would wrongly give 0.17.\nThis is long buy and hold, before funding and fees: +10.99% over the month (not annualised), 37.3% annualised volatility, -7.81% max drawdown.\nSource: Aperiodic `ohlcv` free sample, Binance BTC-USDT perp, 1–31 May 2025 UTC, exchange clock; full metrics are in `perf.json`."
+  },
+  {
+    "question": "Does net taker buying in one 5-minute bar predict the BTC perp's next bar? Use the free sample, May 2025.",
+    "steps": [
+      {
+        "tool": "Skill",
+        "text": "aperiodic-data:aperiodic-data"
+      },
+      {
+        "tool": "Skill",
+        "text": "quant-foundations:signal-evaluation"
+      },
+      {
+        "tool": "Bash",
+        "text": "python3 ic_decay.py --source aperiodic --sample btc-5m --dataset flow --signal volume_delta --horizons 1 --json ic.json"
+      }
+    ],
+    "answer": "Barely, and in the opposite direction: net taker buying was followed by a very slightly lower next bar (IC -0.040, 95% CI -0.076 to -0.004, robust t -2.2, rank IC -0.034), with the same sign in both halves of the month.\nThe strong link is within the same bar (IC 0.69), which describes the move rather than forecasting it.\nIt doesn't look tradable: fading the flow sign each bar earned about 0.25 bp gross, breaking even at only 0.28 bp cost per side, and the top-minus-bottom quintile spread was just -0.09 bp (t -0.2).\nSource: Aperiodic free sample, `flow` `volume_delta` and `ohlcv` closes, Binance BTC-USDT perp, 8,927 5m bars, May 2025, returns starting at each bar's close; one month can't show that this persists."
+  },
+  {
+    "question": "What did a short on the BTC perp earn in funding in May 2025, annualised? Use the free sample.",
+    "steps": [
+      {
+        "tool": "Skill",
+        "text": "quant-crypto-perps:funding-carry"
+      },
+      {
+        "tool": "Skill",
+        "text": "aperiodic-data:aperiodic-data"
+      },
+      {
+        "tool": "Bash",
+        "text": "python3 fetch.py funding --sample btc-5m --out f.parquet"
+      },
+      {
+        "tool": "Bash",
+        "text": "curl data.binance.vision/…/BTCUSDT-fundingRate-2025-05.zip"
+      },
+      {
+        "tool": "Bash",
+        "text": "python3 settled_funding.py --input f.parquet --venue-history h.zip --out s.csv"
+      },
+      {
+        "tool": "Bash",
+        "text": "python3 carry.py ledger --input s.csv --side short --notional 100000"
+      }
+    ],
+    "answer": "A short on Binance's BTC-USDT perp earned about **5.1% annualised** (simple) in May 2025: 0.428% of notional for the month, or about $428 on a constant $100k.\nThat sums 92 eight-hourly settlements from 1 May 08:00 to 31 May 16:00 UTC, 90% of them positive; the 1 May 00:00 settlement falls outside the sample and is left out.\nI rebuilt the rates from Aperiodic's free 5m `funding` sample (exchange clock), using the bar ending at each settlement; 91 of 92 match Binance's own archive within 1e-6.\nThis is funding only, before fees, price P&L and margin costs, and annualising one month is an extrapolation, not a forecast."
+  }
+]

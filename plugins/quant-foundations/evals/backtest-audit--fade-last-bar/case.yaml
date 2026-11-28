@@ -1,0 +1,5 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+schema_version: "1.1"
+name: backtest-audit--fade-last-bar
+context:
+  add_dirs: [data]

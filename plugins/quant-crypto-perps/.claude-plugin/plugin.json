@@ -1,0 +1,20 @@
+{
+  "name": "quant-crypto-perps",
+  "description": "Perpetual futures done right: funding sign and settlement intervals, settled versus predicted funding, carry and cash-and-carry P&L across Binance, OKX and Hyperliquid.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Aperiodic",
+    "url": "https://aperiodic.io"
+  },
+  "homepage": "https://github.com/aperiodic-io/quant-skills",
+  "license": "MIT",
+  "keywords": [
+    "perpetual-futures",
+    "funding-rate",
+    "basis",
+    "crypto"
+  ],
+  "dependencies": [
+    "quant-foundations"
+  ]
+}

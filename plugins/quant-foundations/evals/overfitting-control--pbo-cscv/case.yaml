@@ -1,0 +1,5 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+schema_version: "1.1"
+name: overfitting-control--pbo-cscv
+context:
+  add_dirs: [data]

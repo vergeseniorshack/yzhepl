@@ -1,0 +1,20 @@
+{
+  "name": "quant-stat-arb",
+  "description": "Statistical arbitrage: pair and basket screening with correct cointegration tests, hedge ratios without look-ahead, and half-lives corrected for small-sample bias.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Aperiodic",
+    "url": "https://aperiodic.io"
+  },
+  "homepage": "https://github.com/aperiodic-io/quant-skills",
+  "license": "MIT",
+  "keywords": [
+    "statistical-arbitrage",
+    "pairs-trading",
+    "cointegration",
+    "mean-reversion"
+  ],
+  "dependencies": [
+    "quant-foundations"
+  ]
+}

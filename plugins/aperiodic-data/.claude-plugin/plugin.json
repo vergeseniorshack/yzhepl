@@ -1,0 +1,17 @@
+{
+  "name": "aperiodic-data",
+  "description": "Optional connector to Aperiodic's point-in-time crypto and RWA perp data (order flow, order book, funding, basis, open interest; Binance, OKX, Hyperliquid). Free sample with no key; your own key for the rest. Published by Aperiodic.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Aperiodic",
+    "url": "https://aperiodic.io"
+  },
+  "homepage": "https://github.com/aperiodic-io/quant-skills",
+  "license": "MIT",
+  "keywords": [
+    "market-data",
+    "aperiodic",
+    "parquet",
+    "mcp"
+  ]
+}

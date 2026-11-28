@@ -1,0 +1,84 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "quant-skills",
+  "description": "Agent skills for quantitative research, each with a known-answer test and a with/without-skill evaluation. Published by Aperiodic.",
+  "owner": {
+    "name": "Aperiodic",
+    "url": "https://aperiodic.io"
+  },
+  "plugins": [
+    {
+      "name": "quant-foundations",
+      "source": "./plugins/quant-foundations",
+      "description": "Correctness for any quant research: clean point-in-time data, look-ahead audits, performance metrics annualised for 24/7 markets, overfitting control (purged CV, deflated Sharpe, PBO), a backtest audit, and signal evaluation.",
+      "category": "data-science",
+      "tags": [
+        "backtesting",
+        "overfitting",
+        "sharpe-ratio",
+        "look-ahead-bias",
+        "tearsheet"
+      ]
+    },
+    {
+      "name": "quant-crypto-perps",
+      "source": "./plugins/quant-crypto-perps",
+      "description": "Perpetual futures done right: funding sign and settlement intervals, settled versus predicted funding, carry and cash-and-carry P&L across Binance, OKX and Hyperliquid.",
+      "category": "data-science",
+      "tags": [
+        "perpetual-futures",
+        "funding-rate",
+        "basis",
+        "crypto"
+      ]
+    },
+    {
+      "name": "quant-stat-arb",
+      "source": "./plugins/quant-stat-arb",
+      "description": "Statistical arbitrage: pair and basket screening with correct cointegration tests, hedge ratios without look-ahead, and half-lives corrected for small-sample bias.",
+      "category": "data-science",
+      "tags": [
+        "statistical-arbitrage",
+        "pairs-trading",
+        "cointegration",
+        "mean-reversion"
+      ]
+    },
+    {
+      "name": "quant-execution",
+      "source": "./plugins/quant-execution",
+      "description": "Transaction cost analysis: implementation shortfall with the right signs, benchmarks and weights, and a pre-trade cost estimate.",
+      "category": "data-science",
+      "tags": [
+        "execution",
+        "tca",
+        "slippage",
+        "market-impact"
+      ]
+    },
+    {
+      "name": "quant-portfolio-risk",
+      "source": "./plugins/quant-portfolio-risk",
+      "description": "Sizing and allocation: volatility targeting without look-ahead, equal risk contribution, hierarchical risk parity (and which HRP), covariance shrinkage.",
+      "category": "data-science",
+      "tags": [
+        "portfolio",
+        "risk-parity",
+        "hrp",
+        "volatility-targeting"
+      ]
+    },
+    {
+      "name": "aperiodic-data",
+      "source": "./plugins/aperiodic-data",
+      "description": "Optional connector to Aperiodic's point-in-time crypto and RWA perp data (order flow, order book, funding, basis, open interest; Binance, OKX, Hyperliquid). Free sample with no key; your own key for the rest. Published by Aperiodic.",
+      "category": "data-science",
+      "tags": [
+        "market-data",
+        "aperiodic",
+        "parquet",
+        "mcp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "quant-foundations",
+  "description": "Correctness for any quant research: clean point-in-time data, look-ahead audits, performance metrics annualised for 24/7 markets, overfitting control (purged CV, deflated Sharpe, PBO), a backtest audit, and signal evaluation.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Aperiodic",
+    "url": "https://aperiodic.io"
+  },
+  "homepage": "https://github.com/aperiodic-io/quant-skills",
+  "license": "MIT",
+  "keywords": [
+    "backtesting",
+    "overfitting",
+    "sharpe-ratio",
+    "look-ahead-bias",
+    "tearsheet"
+  ]
+}

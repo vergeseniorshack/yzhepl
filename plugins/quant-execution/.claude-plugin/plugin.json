@@ -1,0 +1,20 @@
+{
+  "name": "quant-execution",
+  "description": "Transaction cost analysis: implementation shortfall with the right signs, benchmarks and weights, and a pre-trade cost estimate.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Aperiodic",
+    "url": "https://aperiodic.io"
+  },
+  "homepage": "https://github.com/aperiodic-io/quant-skills",
+  "license": "MIT",
+  "keywords": [
+    "execution",
+    "tca",
+    "slippage",
+    "market-impact"
+  ],
+  "dependencies": [
+    "quant-foundations"
+  ]
+}
